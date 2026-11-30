@@ -38,10 +38,7 @@
             <a href="been-hacked.html">Been Hacked?</a>
 
             <!-- INLINE CSS -->
-            <button class="contact-button"
-                    style="font-size: 13px;">
-                    <a href="contact.html">Contact</a>
-            </button>
+            <a href="contact.html" class="contact-button" style="font-size: 13px;">Contact</a>
         </nav>
 
     </header>
@@ -78,7 +75,7 @@
 
                 <div class="contact-form">
 
-                    <form>
+                    <form id="contactForm" method="post" novalidate>
 
                         <div class="form-row">
 
@@ -92,7 +89,13 @@
                                     type="text"
                                     id="firstName"
                                     name="firstName"
-                                    placeholder="Jane">
+                                    placeholder="Jane"
+                                    autocomplete="given-name"
+                                    maxlength="50"
+                                    required
+                                    aria-describedby="firstName-error">
+
+                                <p class="field-error" id="firstName-error"></p>
 
                             </div>
 
@@ -107,7 +110,13 @@
                                     type="text"
                                     id="lastName"
                                     name="lastName"
-                                    placeholder="Smitherton">
+                                    placeholder="Smitherton"
+                                    autocomplete="family-name"
+                                    maxlength="50"
+                                    required
+                                    aria-describedby="lastName-error">
+
+                                <p class="field-error" id="lastName-error"></p>
 
                             </div>
 
@@ -124,7 +133,13 @@
                                 type="email"
                                 id="email"
                                 name="email"
-                                placeholder="email@janesfakemail.net">
+                                placeholder="email@janesfakemail.net"
+                                autocomplete="email"
+                                maxlength="100"
+                                required
+                                aria-describedby="email-error">
+
+                            <p class="field-error" id="email-error"></p>
 
                         </div>
 
@@ -135,8 +150,13 @@
                                 What can we help with?
                             </label>
 
-                            <select id="topic" name="topic">
+                            <select
+                                id="topic"
+                                name="topic"
+                                required
+                                aria-describedby="topic-error">
 
+                                <option value="">Select a topic</option>
                                 <option>General Question</option>
                                 <option>Website Feedback</option>
                                 <option>Report a Website Issue</option>
@@ -145,15 +165,17 @@
 
                             </select>
 
+                            <p class="field-error" id="topic-error"></p>
+
                         </div>
 
 
-                        <p>
+                        <p id="messageLabel">
                             Submit what's on your mind below
                         </p>
 
 
-                        <p class="privacy-note">
+                        <p class="privacy-note" id="privacyNote">
                             Privacy reminder: Never include passwords,
                             account numbers, verification codes, or other
                             sensitive personal information in your message.
@@ -163,9 +185,28 @@
                         <div class="form-group">
 
                             <textarea
+                                id="message"
                                 name="message"
-                                placeholder="Enter your question or message"></textarea>
+                                placeholder="Enter your question or message"
+                                maxlength="1000"
+                                required
+                                aria-labelledby="messageLabel"
+                                aria-describedby="privacyNote message-error"></textarea>
 
+                            <p class="field-error" id="message-error"></p>
+
+                        </div>
+
+
+                        <!-- Spam trap: real visitors never see or fill this in -->
+                        <div class="hp-field" aria-hidden="true">
+                            <label for="website">Leave this field empty</label>
+                            <input
+                                type="text"
+                                id="website"
+                                name="website"
+                                tabindex="-1"
+                                autocomplete="off">
                         </div>
 
 
@@ -178,6 +219,8 @@
                             Submit
 
                         </button>
+
+                        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
 
                     </form>
 
@@ -324,9 +367,7 @@
             <div class="footer-column">
                 <h3>CyberGuide</h3>
 
-                <button class="contact-button">
-                    Contact
-                </button>
+                <a href="contact.html" class="contact-button">Contact</a>
             </div>
 
 
@@ -372,6 +413,8 @@
         </div>
 
     </footer>
+
+    <script src="contact-form.js" defer></script>
 
 </body>
 </html>
