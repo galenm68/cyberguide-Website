@@ -79,18 +79,28 @@ textarea:focus-visible {
 }
 
 .contact-button {
+    display: inline-block;
     background-color: white;
     color: #111;
     border: none;
     border-radius: 5px;
     padding: 12px 20px;
     margin-left: 10px;
+    font-weight: bold;
+    line-height: 1.2;
+    text-decoration: none;
     cursor: pointer;
 }
 
-/* The Contact link sits inside the button: let the whole button be the target */
-.contact-button a {
+/* Beat the general nav / footer link rules, which are more specific */
+.nav-links a.contact-button {
     text-decoration: none;
+}
+
+.footer-column a.contact-button {
+    display: inline-block;
+    color: #111;
+    margin: 0;
 }
 
 
@@ -618,8 +628,9 @@ textarea:focus-visible {
     padding-top: 10px;
 }
 
-.password-tips h4 {
-    margin-bottom: 8px;
+.password-tips h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
 }
 
 .password-privacy {
@@ -948,6 +959,62 @@ textarea:focus-visible {
     cursor: pointer;
 }
 
+/* Validation messages */
+
+.form-group .field-error {
+    margin: 6px 0 0;
+    color: #b3261e;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.form-group .field-error:empty {
+    display: none;
+}
+
+.form-group input[aria-invalid="true"],
+.form-group select[aria-invalid="true"],
+.form-group textarea[aria-invalid="true"] {
+    border-color: #b3261e;
+    background-color: #fff8f7;
+}
+
+.contact-form .form-status {
+    margin: 16px 0 0;
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #111;
+}
+
+.contact-form .form-status:empty {
+    display: none;
+}
+
+.contact-form .form-status.is-success {
+    background-color: #e6f4ea;
+    border-left: 4px solid #16803c;
+}
+
+.contact-form .form-status.is-error {
+    background-color: #fdecea;
+    border-left: 4px solid #b3261e;
+}
+
+.submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Spam-trap field: off-screen, never shown to people */
+.hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
 .contact-visual {
     width: 100%;
     min-height: 180px;
@@ -1102,20 +1169,19 @@ footer {
         background-color: rgba(255, 255, 255, 0.28);
     }
 
-    /* Button wrapper becomes just a frame; the link inside is the tap target.
-       !important is needed to beat the inline font-size on the button. */
-    .nav-links .contact-button {
-        padding: 0;
+    /* Contact is a white button-style link. !important is needed to beat
+       the inline font-size on the link. */
+    .nav-links a.contact-button {
         margin-left: 0;
+        padding: 10px 18px;
         font-size: 14px !important;
         background-color: white;
+        color: #111;
         border-radius: 6px;
     }
 
-    .nav-links .contact-button a {
-        background: transparent;
-        color: #111;
-        padding: 10px 18px;
+    .nav-links a.contact-button:active {
+        background-color: #dfe4ea;
     }
 
     /* ---------- Home page ---------- */
@@ -1326,9 +1392,12 @@ footer {
         margin-bottom: 0;
     }
 
-    .footer-column .contact-button {
+    .footer-column a.contact-button {
+        display: inline-flex;
+        align-items: center;
         min-height: 44px;
-        margin-left: 0;
+        padding: 12px 20px;
+        margin: 0;
     }
 }
 
@@ -1343,13 +1412,8 @@ footer {
         margin-bottom: 8px;
     }
 
-    .nav-links a,
-    .nav-links .contact-button {
+    .nav-links a {
         flex: 1 1 auto;               /* links stretch to fill each row evenly */
-    }
-
-    .nav-links .contact-button a {
-        width: 100%;
     }
 
     .threat-images img {
